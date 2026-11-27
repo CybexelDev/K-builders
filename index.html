@@ -1088,7 +1088,7 @@
     units = [];
 
     var targets = [document.querySelector("body > div.mx-auto")];
-    ["#process", "#services", "#materials", "#standards", "#estimate", "#contact", "#footer"].forEach(function (s) {
+    ["#process", "#services", "#materials", "#standards", "#estimate", "#contact"].forEach(function (s) {
       targets.push(document.querySelector(s));
     });
 
@@ -1169,15 +1169,30 @@
   }
 
   /* hidden at the top; the head follows the scroll position */
-  function target() {
-    var vh = window.innerHeight;
-    var y  = window.pageYOffset || document.documentElement.scrollTop || 0;
-    if (y <= 2) return 0;
-    var max  = Math.max(1, document.documentElement.scrollHeight - vh);
-    var p    = Math.min(1, y / max);
-    var ramp = Math.min(1, y / (vh * 0.25));
-    return y + vh * (0.55 + 0.4 * p) * ramp;
-  }
+  // function target() {
+  //   var vh = window.innerHeight;
+  //   var y  = window.pageYOffset || document.documentElement.scrollTop || 0;
+  //   if (y <= 2) return 0;
+  //   var max  = Math.max(1, document.documentElement.scrollHeight - vh);
+  //   var p    = Math.min(1, y / max);
+  //   var ramp = Math.min(1, y / (vh * 0.25));
+  //   return y + vh * (0.55 + 0.4 * p) * ramp;
+  // }
+
+  /* hidden at the top; the head follows the scroll but never goes past the footer */
+function target() {
+  var vh = window.innerHeight;
+  var y  = window.pageYOffset || document.documentElement.scrollTop || 0;
+  if (y <= 2) return 0;
+  var max  = Math.max(1, document.documentElement.scrollHeight - vh);
+  var p    = Math.min(1, y / max);
+  var ramp = Math.min(1, y / (vh * 0.25));
+  var lead = y + vh * (0.55 + 0.4 * p) * ramp;
+
+  var footer = document.querySelector("#footer");
+  if (footer) lead = Math.min(lead, topOf(footer) - 12);   // stop just before the footer
+  return lead;
+}
 
   state.lead = reduceMotion ? target() : target();
   build();
