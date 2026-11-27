@@ -1,3 +1,9 @@
+/* =========================================================
+   K Builders – animations.js
+   Form (EmailJS) + menu + tabs + GSAP effects
+   Safe to load in <head> (with or without defer).
+========================================================= */
+
 function onReady(fn) {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", fn, { once: true });
@@ -7,94 +13,100 @@ function onReady(fn) {
 }
 
 /* ---------------------------------------------------------
-   1. EMAILJS CONTACT FORM + POPUP MESSAGE
+   1. EMAILJS CONTACT FORM + SMALL NOTIFICATION
 --------------------------------------------------------- */
 
-function showModal(title, message, type) {
+function showToast(title, message, type) {
 
-  // remove any popup that is already open
-  var old = document.getElementById("kb-modal");
-  if (old) old.remove();
-
+  var DURATION = 4000;                       // 4 seconds
   var isError = type === "error";
-  var accent  = isError ? "#e5534b" : "#e8b98a";
-  var DURATION = 4000; // 4 seconds
+  var accent = isError ? "#e5534b" : "#e8b98a";
 
-  var modal = document.createElement("div");
-  modal.id = "kb-modal";
-  modal.setAttribute("role", "status");
-  modal.setAttribute("aria-live", "polite");
-  modal.style.cssText =
-    "position:fixed;top:20px;right:20px;z-index:9999;" +
-    "width:calc(100% - 40px);max-width:340px;overflow:hidden;" +
-    "background:#fff;border:1.5px solid " + accent + ";border-radius:16px;" +
-    "box-shadow:0 10px 40px rgba(0,0,0,.18);font-family:Poppins,sans-serif;" +
-    "opacity:0;transform:translateY(-14px);" +
-    "transition:opacity .35s ease, transform .35s ease;";
-
-  // content row
-  var row = document.createElement("div");
-  row.style.cssText = "display:flex;align-items:flex-start;gap:12px;padding:16px 44px 18px 16px;position:relative;";
-
-  var icon = document.createElement("div");
-  icon.textContent = isError ? "!" : "✓";
-  icon.style.cssText =
-    "flex:none;width:28px;height:28px;border-radius:50%;background:" + accent + ";" +
-    "color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;";
-
-  var text = document.createElement("div");
-  var h = document.createElement("div");
-  h.textContent = title;
-  h.style.cssText = "font-size:13px;font-weight:700;color:#0c0d0f;line-height:1.3;";
-  var p = document.createElement("div");
-  p.textContent = message;            // textContent keeps it safe
-  p.style.cssText = "margin-top:3px;font-size:11.5px;line-height:1.5;color:#6b7280;";
-  text.appendChild(h);
-  text.appendChild(p);
-
-  // small close button
-  var closeBtn = document.createElement("button");
-  closeBtn.type = "button";
-  closeBtn.setAttribute("aria-label", "Close message");
-  closeBtn.innerHTML = "&times;";
-  closeBtn.style.cssText =
-    "position:absolute;top:10px;right:10px;width:24px;height:24px;border:0;border-radius:50%;" +
-    "background:#f1f2f4;color:#4b5060;font-size:16px;line-height:1;cursor:pointer;";
-
-  row.appendChild(icon);
-  row.appendChild(text);
-  row.appendChild(closeBtn);
-
-  // progress bar (shrinks over 4 seconds)
-  var bar = document.createElement("div");
-  bar.style.cssText =
-    "height:3px;width:100%;background:" + accent + ";transform-origin:left;" +
-    "transition:transform " + DURATION + "ms linear;";
-
-  modal.appendChild(row);
-  modal.appendChild(bar);
-  document.body.appendChild(modal);
-
-  // close function
-  var timer;
-  function closeModal() {
-    clearTimeout(timer);
-    modal.style.opacity = "0";
-    modal.style.transform = "translateY(-14px)";
-    setTimeout(function () { modal.remove(); }, 350);
+  // inject the toast CSS once (media queries make it responsive)
+  if (!document.getElementById("kb-toast-style")) {
+    var st = document.createElement("style");
+    st.id = "kb-toast-style";
+    st.textContent =
+      "#kb-toast{position:fixed;z-index:99999;top:calc(env(safe-area-inset-top,0px) + 12px);" +
+      "right:16px;left:auto;width:340px;max-width:calc(100vw - 32px);box-sizing:border-box;" +
+      "background:#fff;border-radius:14px;overflow:hidden;font-family:Poppins,Inter,sans-serif;" +
+      "box-shadow:0 10px 40px rgba(0,0,0,.18);opacity:0;transform:translateY(-12px);" +
+      "transition:opacity .3s ease,transform .3s ease;pointer-events:auto}" +
+      "#kb-toast.kb-show{opacity:1;transform:translateY(0)}" +
+      "#kb-toast .kb-row{display:flex;align-items:flex-start;gap:10px;padding:14px 44px 14px 14px;position:relative}" +
+      "#kb-toast .kb-icon{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;" +
+      "font-weight:700;display:flex;align-items:center;justify-content:center}" +
+      "#kb-toast .kb-title{font-size:13px;font-weight:700;color:#0c0d0f;line-height:1.3}" +
+      "#kb-toast .kb-msg{margin-top:2px;font-size:11.5px;line-height:1.45;color:#6b7280}" +
+      "#kb-toast .kb-close{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;" +
+      "border-radius:50%;background:#f1f2f4;color:#4b5060;font-size:18px;line-height:1;cursor:pointer;" +
+      "display:flex;align-items:center;justify-content:center;padding:0}" +
+      "#kb-toast .kb-bar{height:3px;width:100%;transform-origin:left;transition:transform " + DURATION + "ms linear}" +
+      "@media (max-width:480px){#kb-toast{left:12px;right:12px;width:auto;max-width:none}}";
+    document.head.appendChild(st);
   }
 
-  closeBtn.addEventListener("click", closeModal);
+  // remove any toast already on screen
+  var old = document.getElementById("kb-toast");
+  if (old) old.remove();
 
-  // animate in, start the bar, auto close after 4s
+  var toast = document.createElement("div");
+  toast.id = "kb-toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  toast.style.border = "1.5px solid " + accent;
+
+  var row = document.createElement("div");
+  row.className = "kb-row";
+
+  var icon = document.createElement("div");
+  icon.className = "kb-icon";
+  icon.style.background = accent;
+  icon.textContent = isError ? "!" : "✓";
+
+  var box = document.createElement("div");
+  var t = document.createElement("div");
+  t.className = "kb-title";
+  t.textContent = title;
+  var m = document.createElement("div");
+  m.className = "kb-msg";
+  m.textContent = message;
+  box.appendChild(t);
+  box.appendChild(m);
+
+  var closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "kb-close";
+  closeBtn.setAttribute("aria-label", "Close message");
+  closeBtn.innerHTML = "&times;";            // the small close mark
+
+  row.appendChild(icon);
+  row.appendChild(box);
+  row.appendChild(closeBtn);
+
+  var bar = document.createElement("div");
+  bar.className = "kb-bar";
+  bar.style.background = accent;
+
+  toast.appendChild(row);
+  toast.appendChild(bar);
+  document.body.appendChild(toast);
+
+  var timer;
+  function closeToast() {
+    clearTimeout(timer);
+    toast.classList.remove("kb-show");
+    setTimeout(function () { toast.remove(); }, 300);
+  }
+  closeBtn.addEventListener("click", closeToast);
+
   requestAnimationFrame(function () {
     requestAnimationFrame(function () {
-      modal.style.opacity = "1";
-      modal.style.transform = "translateY(0)";
-      bar.style.transform = "scaleX(0)";
+      toast.classList.add("kb-show");
+      bar.style.transform = "scaleX(0)";     // progress bar runs for 4 seconds
     });
   });
-  timer = setTimeout(closeModal, DURATION);
+  timer = setTimeout(closeToast, DURATION);
 }
 
 onReady(function () {
@@ -136,12 +148,12 @@ onReady(function () {
       if (response.status === 200) {
         btnText.textContent = "Request sent — we will call you shortly";
         form.reset();
-        showModal("Request Sent", "Your consultation request has been sent successfully. We will call you shortly.", "success");
+        showToast("Request Sent", "We received your request and will call you shortly.", "success");
       }
     } catch (error) {
       console.error("EmailJS Error:", error);
       btnText.textContent = "Sending Failed — Try Again";
-      showModal("Sending Failed", "Unable to send your request. Please try again.", "error");
+      showToast("Sending Failed", "Unable to send your request. Please try again.", "error");
     } finally {
       submitButton.disabled = false;
       if (btnText.textContent !== originalText) {
@@ -150,6 +162,7 @@ onReady(function () {
     }
   });
 });
+
 /* ---------------------------------------------------------
    2. MOBILE MENU + ACTIVE LINKS + TABS
 --------------------------------------------------------- */
@@ -262,14 +275,31 @@ onReady(function () {
 
     gsap.defaults({ ease: "power3.out", duration: 1 });
 
+    // --- responsive safety ---
+    ScrollTrigger.config({ ignoreMobileResize: true });   // no jumps when the mobile address bar moves
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // slide-in animations must never create sideways scrolling
+    if (window.CSS && CSS.supports("overflow-x", "clip")) {
+      document.documentElement.style.overflowX = "clip";
+      document.body.style.overflowX = "clip";
+    } else {
+      document.body.style.overflowX = "hidden";
+    }
+
     /* ---------- helpers ---------- */
 
     function reveal(el, o) {
       o = o || {};
       if (!el || el.dataset.gsapReveal === "true") return;
       el.dataset.gsapReveal = "true";
+
+      var x = mobile ? 0 : (o.x || 0);
+      var y = o.y !== undefined ? o.y : MOVE;
+      if (mobile && o.x && !y) y = 40;          // phones: slide up instead of sideways
+
       gsap.fromTo(el,
-        { autoAlpha: 0, x: o.x || 0, y: o.y !== undefined ? o.y : MOVE, scale: o.scale || 0.97 },
+        { autoAlpha: 0, x: x, y: y, scale: o.scale || 0.97 },
         {
           autoAlpha: 1, x: 0, y: 0, scale: 1,
           duration: o.duration || 1.1,
@@ -283,15 +313,27 @@ onReady(function () {
       const els = gsap.utils.toArray(list).filter(function (el) { return el && el.dataset.gsapReveal !== "true"; });
       if (!els.length) return;
       els.forEach(function (el) { el.dataset.gsapReveal = "true"; });
-      gsap.fromTo(els,
-        { autoAlpha: 0, x: o.x || 0, y: o.y !== undefined ? o.y : MOVE, scale: o.scale || 0.96 },
-        {
-          autoAlpha: 1, x: 0, y: 0, scale: 1,
-          duration: o.duration || 1,
-          stagger: o.stagger || 0.15,
-          clearProps: CLEAR,
-          scrollTrigger: { trigger: o.trigger || els[0], start: o.start || "top 90%", once: true }
-        });
+
+      var x = mobile ? 0 : (o.x || 0);
+      var y = o.y !== undefined ? o.y : MOVE;
+      if (mobile && o.x && !y) y = 40;
+
+      gsap.set(els, { autoAlpha: 0, x: x, y: y, scale: o.scale || 0.96 });
+
+      // each card reveals when IT reaches the screen (1, 2, 3 or 4 columns)
+      ScrollTrigger.batch(els, {
+        start: o.start || "top 90%",
+        once: true,
+        onEnter: function (batch) {
+          gsap.to(batch, {
+            autoAlpha: 1, x: 0, y: 0, scale: 1,
+            duration: o.duration || 1,
+            stagger: o.stagger || 0.15,
+            clearProps: CLEAR,
+            overwrite: true
+          });
+        }
+      });
     }
 
     /* ---------- 1. PAGE LOAD INTRO ---------- */
@@ -362,11 +404,13 @@ onReady(function () {
 
       gsap.set(img, { scale: 1, transformOrigin: "50% 50%" });
 
+      const peak = mobile ? 1.12 : 1.25;
+
       gsap.timeline({
         scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: 1 }
       })
-      .to(img, { scale: 1.25, ease: "none", duration: 1 })   // zoom in while entering
-      .to(img, { scale: 1,    ease: "none", duration: 1 });  // zoom out while leaving
+      .to(img, { scale: peak, ease: "none", duration: 1, force3D: true })   // zoom in while entering
+      .to(img, { scale: 1,    ease: "none", duration: 1, force3D: true });  // zoom out while leaving
     });
 
     /* ---------- 6. ESTIMATE ---------- */
@@ -414,7 +458,7 @@ onReady(function () {
 
     /* ---------- 10. BUTTON HOVER LIFT (desktop) ---------- */
 
-    if (!mobile) {
+    if (canHover) {
       document.querySelectorAll("section a, section button").forEach(function (btn) {
         if (btn.closest("#nav")) return;
         btn.style.transitionProperty = "color, background-color, border-color, box-shadow";
