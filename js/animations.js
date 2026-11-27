@@ -529,7 +529,6 @@ onReady(function () {
 
     window.addEventListener("load", function () { ScrollTrigger.refresh(); });
     setTimeout(function () { ScrollTrigger.refresh(); }, 500);
-    console.log("GSAP OK – ScrollTriggers created:", ScrollTrigger.getAll().length);
   }
 
   /* ---------- load GSAP from a backup CDN if the first one failed ---------- */
