@@ -47,44 +47,6 @@
 <div class="mx-auto max-w-[1440px] px-4 sm:px-6 xl:px-10">
 
   <!-- ================= NAV ================= -->
-  <!-- <header class="relative z-30 pt-4 sm:pt-6 xl:pt-10">
-    <nav id="nav" class="relative flex h-14 items-center justify-between rounded-full bg-shell pl-5 pr-3 sm:h-[60px] lg:h-[66px] lg:pl-8 lg:pr-6">
-
-      <a href="#" class="flex items-center gap-2.5 text-white" aria-label="K Builders & Contractors">
-          <img src="assets/K Builders Premium Construction Logo.png"
-              alt="K Builders & Contractors"
-              class="h-[38px] w-auto object-contain">
-      </a>
-
-      
-      <ul id="menu" class="hidden items-center font-poppins text-[11px] font-medium uppercase tracking-[.05em] text-[#e6e6e7] lg:flex">
-        <li><a href="#works"     class="menu-link flex h-[33px] items-center rounded-full bg-sand px-6 text-white">Works</a></li>
-        <li><a href="#services"  class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Services</a></li>
-        <li><a href="#materials" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Materials</a></li>
-        <li><a href="#standards" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Standards</a></li>
-        <li><a href="#contact"   class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Contact</a></li>
-      </ul>
-
-      <div class="flex items-center gap-2">
-        <a href="#inquire" class="rounded-full bg-white px-4 py-[7px] font-poppins text-[10px] font-semibold uppercase tracking-[.05em] text-ink transition hover:bg-sand hover:text-white sm:px-[18px] sm:py-2">Inquire</a>
-        <button id="burger" aria-label="Toggle menu" class="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden">
-          <span class="h-[2px] w-5 rounded bg-white transition"></span>
-          <span class="h-[2px] w-5 rounded bg-white transition"></span>
-          <span class="h-[2px] w-5 rounded bg-white transition"></span>
-        </button>
-      </div>
-
-      
-      <ul id="mobileMenu" class="invisible absolute left-0 right-0 top-[calc(100%+8px)] -translate-y-2 rounded-3xl bg-shell p-3 font-poppins text-[12px] font-medium uppercase tracking-[.05em] text-white opacity-0 transition lg:hidden">
-        <li><a href="#works"     class="block rounded-full bg-sand py-3 text-center">Works</a></li>
-        <li><a href="#services"  class="block py-3 text-center">Services</a></li>
-        <li><a href="#materials" class="block py-3 text-center">Materials</a></li>
-        <li><a href="#standards" class="block py-3 text-center">Standards</a></li>
-        <li><a href="#contact"   class="block py-3 text-center">Contact</a></li>
-      </ul>
-    </nav>
-  </header> -->
-
 <header class="relative z-30 pt-4 sm:pt-6 xl:pt-10">
   <nav id="nav" class="relative flex h-14 items-center justify-between rounded-full bg-shell pl-5 pr-3 sm:h-[60px] lg:h-[66px] lg:pl-8 lg:pr-6">
 
@@ -1054,7 +1016,193 @@
 
   </div>
 </footer>
+<script>
+/* ---------- LIQUID GLASS CURVE LINES (scroll-driven, head draws + tail erases, behind content) ---------- */
+(function () {
 
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  if (!document.getElementById("kb-glass-style")) {
+    var st = document.createElement("style");
+    st.id = "kb-glass-style";
+    st.textContent =
+      ".kb-glass{position:absolute;top:0;left:50%;height:100%;pointer-events:none;z-index:-1;overflow:hidden}" +
+      "@media print{.kb-glass{display:none}}";
+    document.head.appendChild(st);
+  }
+
+  var cfg = { W: 0, vh: 0, period: 800, tail: 480 };
+  var state = { lead: 0 };
+  var units = [];
+  var firstBuild = true;
+
+  function topOf(el) {
+    var y = 0;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
+  }
+
+  function xAt(y, b) {
+    var amp = Math.min(cfg.W * (b ? 0.24 : 0.33), b ? 330 : 430);
+    var per = cfg.period * (b ? 1.18 : 1);
+    var ph  = b ? 2.3 : 0;
+    return cfg.W / 2
+      + amp * Math.sin(2 * Math.PI * y / per + ph)
+      + amp * 0.16 * Math.sin(4 * Math.PI * y / per + 1.2 + ph);
+  }
+
+  function pathD(ys, ye, b) {
+    var pts = [], y;
+    for (y = ys; y <= ye + 16; y += 16) pts.push([xAt(y, b), y]);
+    var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (var i = 1; i < pts.length - 1; i++) {
+      var mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      var my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += " Q" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + " " + mx.toFixed(1) + " " + my.toFixed(1);
+    }
+    var last = pts[pts.length - 1];
+    return d + " L" + last[0].toFixed(1) + " " + last[1].toFixed(1);
+  }
+
+  function layers(d, k, grad) {
+    return (
+      '<path d="' + d + '" fill="none" stroke="#0c0d0f" stroke-opacity=".05" stroke-width="' + (16 * k) + '" stroke-linecap="round" transform="translate(0 4)"/>' +
+      '<path d="' + d + '" fill="none" stroke="url(#' + grad + ')" stroke-opacity=".30" stroke-width="' + (12 * k) + '" stroke-linecap="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="' + (3 * k) + '" stroke-linecap="round" transform="translate(' + (-2 * k) + ' ' + (-2 * k) + ')"/>' +
+      '<path d="' + d + '" fill="none" stroke="url(#' + grad + ')" stroke-opacity=".9" stroke-width="' + (1.2 * k) + '" stroke-linecap="round"/>'
+    );
+  }
+
+  function build() {
+
+    cfg.W  = document.documentElement.clientWidth;
+    cfg.vh = window.innerHeight;
+    cfg.period = Math.max(cfg.vh * 1.5, 640);
+    cfg.tail   = Math.max(cfg.vh * 0.7, 360);      // length of the visible strand behind the head
+
+    var W = cfg.W;
+    var k = W < 640 ? 0.62 : 1;
+    var two = W >= 640;
+
+    Array.prototype.forEach.call(document.querySelectorAll(".kb-glass"), function (n) { n.remove(); });
+    units = [];
+
+    var targets = [document.querySelector("body > div.mx-auto")];
+    ["#process", "#services", "#materials", "#standards", "#estimate", "#contact", "#footer"].forEach(function (s) {
+      targets.push(document.querySelector(s));
+    });
+
+    targets.forEach(function (el, i) {
+      if (!el) return;
+      var H = el.offsetHeight;
+      if (!H) return;
+      var top = topOf(el);
+
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      el.style.isolation = "isolate";
+
+      var ys = top - 24, ye = top + H + 24;
+      var dA = pathD(ys, ye, false);
+      var dB = two ? pathD(ys, ye, true) : "";
+      var g = "kbg" + i, mg = "kbmg" + i, mk = "kbmk" + i, bd = "kbb" + i;
+
+      /* mask: black above the tail (erased), fades in, solid, fades out at the head */
+      var html =
+        '<svg class="kb-glass" aria-hidden="true" focusable="false" viewBox="0 ' + top + ' ' + W + ' ' + H + '" preserveAspectRatio="none" ' +
+          'style="width:' + W + 'px;margin-left:-' + (W / 2) + 'px' + (firstBuild ? ';opacity:0' : '') + '">' +
+          '<defs>' +
+            '<linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + W + '" y2="0">' +
+              '<stop offset="0" stop-color="#e8b891"/><stop offset=".5" stop-color="#f4cfae"/><stop offset="1" stop-color="#2fd38b"/></linearGradient>' +
+            '<linearGradient id="' + mg + '" gradientUnits="userSpaceOnUse" x1="0" y1="-2000" x2="0" y2="-1900">' +
+              '<stop offset="0" stop-color="#000"/><stop offset=".3" stop-color="#fff"/>' +
+              '<stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+            '<mask id="' + mk + '" maskUnits="userSpaceOnUse" x="0" y="' + top + '" width="' + W + '" height="' + H + '">' +
+              '<rect x="0" y="' + top + '" width="' + W + '" height="' + H + '" fill="url(#' + mg + ')"/></mask>' +
+            '<radialGradient id="' + bd + '" cx=".35" cy=".3" r=".8">' +
+              '<stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#e8b891" stop-opacity=".6"/>' +
+              '<stop offset="1" stop-color="#2fd38b" stop-opacity=".4"/></radialGradient>' +
+          '</defs>' +
+          '<g mask="url(#' + mk + ')">' + layers(dA, k, g) + (two ? '<g opacity=".7">' + layers(dB, k * 0.75, g) + '</g>' : '') + '</g>' +
+          '<g class="kb-bead" visibility="hidden"><circle r="' + (10 * k) + '" fill="url(#' + bd + ')" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>' +
+            '<circle cx="' + (-3 * k) + '" cy="' + (-3.5 * k) + '" r="' + (2.6 * k) + '" fill="#fff" fill-opacity=".95"/></g>' +
+          (two ? '<g class="kb-bead" visibility="hidden"><circle r="' + (7 * k) + '" fill="url(#' + bd + ')" stroke="#fff" stroke-opacity=".9" stroke-width="1"/>' +
+            '<circle cx="' + (-2 * k) + '" cy="' + (-2.5 * k) + '" r="' + (1.8 * k) + '" fill="#fff" fill-opacity=".95"/></g>' : '') +
+        '</svg>';
+
+      el.insertAdjacentHTML("afterbegin", html);
+      var svg = el.firstElementChild;
+      units.push({
+        svg: svg,
+        top: top,
+        bottom: top + H,
+        mg: svg.querySelector("#" + mg),
+        beads: Array.prototype.slice.call(svg.querySelectorAll(".kb-bead"))
+      });
+    });
+
+    if (firstBuild) {
+      firstBuild = false;
+      gsap.to(".kb-glass", { opacity: 1, duration: 0.6, ease: "power2.out" });
+    }
+
+    render();
+  }
+
+  /* head = state.lead, tail = head - cfg.tail. Everything outside is hidden. */
+  function render() {
+    var lead = state.lead;
+    var tailY = lead - cfg.tail;
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      u.mg.setAttribute("y1", tailY);
+      u.mg.setAttribute("y2", lead);
+      var inside = lead > 4 && lead >= u.top && lead <= u.bottom;
+      for (var b = 0; b < u.beads.length; b++) {
+        if (inside) {
+          u.beads[b].setAttribute("transform", "translate(" + xAt(lead, b === 1).toFixed(1) + " " + lead.toFixed(1) + ")");
+          u.beads[b].setAttribute("visibility", "visible");
+        } else {
+          u.beads[b].setAttribute("visibility", "hidden");
+        }
+      }
+    }
+  }
+
+  /* hidden at the top; the head follows the scroll position */
+  function target() {
+    var vh = window.innerHeight;
+    var y  = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y <= 2) return 0;
+    var max  = Math.max(1, document.documentElement.scrollHeight - vh);
+    var p    = Math.min(1, y / max);
+    var ramp = Math.min(1, y / (vh * 0.25));
+    return y + vh * (0.55 + 0.4 * p) * ramp;
+  }
+
+  state.lead = reduceMotion ? target() : target();
+  build();
+
+  ScrollTrigger.create({
+    start: 0,
+    end: "max",
+    onUpdate: function () {
+      if (reduceMotion) { state.lead = target(); render(); return; }
+      gsap.to(state, { lead: target(), duration: 0.7, ease: "power3.out", overwrite: true, onUpdate: render });
+    }
+  });
+
+  ScrollTrigger.addEventListener("refreshInit", build);
+  window.addEventListener("load", function () { build(); });
+
+  if (window.ResizeObserver) {
+    var t;
+    new ResizeObserver(function () {
+      clearTimeout(t);
+      t = setTimeout(build, 250);
+    }).observe(document.body);
+  }
+
+})();
+</script>
 </body>
 </html>
