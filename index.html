@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K Builders Enclave</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@200;300&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/animations.js" defer></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          poppins: ['Poppins', 'sans-serif'],
+          inter:   ['Inter', 'sans-serif'],
+          outfit:  ['Outfit', 'sans-serif'],
+        },
+        colors: {
+          ink:   '#0c0d0f',
+          shell: '#272827',
+          sand:  '#e8b891',
+          slate2:'#5d6270',
+          mute:  '#6b7080',
+          hair:  '#e7e7ea',
+          field: '#fafafa',
+          mint:  '#2fd38b',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{-webkit-font-smoothing:antialiased}
+</style>
+</head>
+
+<body class="bg-white font-inter text-ink">
+
+<div class="mx-auto max-w-[1440px] px-4 sm:px-6 xl:px-10">
+
+  <!-- ================= NAV ================= -->
+  <!-- <header class="relative z-30 pt-4 sm:pt-6 xl:pt-10">
+    <nav id="nav" class="relative flex h-14 items-center justify-between rounded-full bg-shell pl-5 pr-3 sm:h-[60px] lg:h-[66px] lg:pl-8 lg:pr-6">
+
+      <a href="#" class="flex items-center gap-2.5 text-white" aria-label="K Builders & Contractors">
+          <img src="assets/K Builders Premium Construction Logo.png"
+              alt="K Builders & Contractors"
+              class="h-[38px] w-auto object-contain">
+      </a>
+
+      
+      <ul id="menu" class="hidden items-center font-poppins text-[11px] font-medium uppercase tracking-[.05em] text-[#e6e6e7] lg:flex">
+        <li><a href="#works"     class="menu-link flex h-[33px] items-center rounded-full bg-sand px-6 text-white">Works</a></li>
+        <li><a href="#services"  class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Services</a></li>
+        <li><a href="#materials" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Materials</a></li>
+        <li><a href="#standards" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Standards</a></li>
+        <li><a href="#contact"   class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="#inquire" class="rounded-full bg-white px-4 py-[7px] font-poppins text-[10px] font-semibold uppercase tracking-[.05em] text-ink transition hover:bg-sand hover:text-white sm:px-[18px] sm:py-2">Inquire</a>
+        <button id="burger" aria-label="Toggle menu" class="flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden">
+          <span class="h-[2px] w-5 rounded bg-white transition"></span>
+          <span class="h-[2px] w-5 rounded bg-white transition"></span>
+          <span class="h-[2px] w-5 rounded bg-white transition"></span>
+        </button>
+      </div>
+
+      
+      <ul id="mobileMenu" class="invisible absolute left-0 right-0 top-[calc(100%+8px)] -translate-y-2 rounded-3xl bg-shell p-3 font-poppins text-[12px] font-medium uppercase tracking-[.05em] text-white opacity-0 transition lg:hidden">
+        <li><a href="#works"     class="block rounded-full bg-sand py-3 text-center">Works</a></li>
+        <li><a href="#services"  class="block py-3 text-center">Services</a></li>
+        <li><a href="#materials" class="block py-3 text-center">Materials</a></li>
+        <li><a href="#standards" class="block py-3 text-center">Standards</a></li>
+        <li><a href="#contact"   class="block py-3 text-center">Contact</a></li>
+      </ul>
+    </nav>
+  </header> -->
+
+<header class="relative z-30 pt-4 sm:pt-6 xl:pt-10">
+  <nav id="nav" class="relative flex h-14 items-center justify-between rounded-full bg-shell pl-5 pr-3 sm:h-[60px] lg:h-[66px] lg:pl-8 lg:pr-6">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 text-white" aria-label="K Builders & Contractors">
+      <img src="assets/K Builders Premium Construction Logo.png"
+           alt="K Builders & Contractors"
+           class="h-[38px] w-auto object-contain">
+    </a>
+
+    <!-- Desktop Menu -->
+    <ul id="menu" class="hidden items-center font-poppins text-[11px] font-medium uppercase tracking-[.05em] text-[#e6e6e7] lg:flex">
+      <li>
+        <a href="#works" class="menu-link flex h-[33px] items-center rounded-full bg-sand px-6 text-white">Works</a>
+      </li>
+      <li>
+        <a href="#services" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Services</a>
+      </li>
+      <li>
+        <a href="#materials" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Materials</a>
+      </li>
+      <li>
+        <a href="#standards" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Standards</a>
+      </li>
+      <li>
+        <a href="#contact" class="menu-link flex h-[33px] items-center rounded-full px-6 transition hover:text-white">Contact</a>
+      </li>
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-2">
+
+      <a href="#inquire"
+         class="rounded-full bg-white px-4 py-[7px] font-poppins text-[10px] font-semibold uppercase tracking-[.05em] text-ink transition hover:bg-sand hover:text-white sm:px-[18px] sm:py-2">
+        Inquire
+      </a>
+
+      <!-- Hamburger -->
+      <button id="burger"
+              type="button"
+              aria-label="Toggle menu"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+              class="group flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full transition hover:bg-white/10 lg:hidden">
+
+        <span class="burger-line h-[2px] w-5 rounded-full bg-white transition-all duration-300"></span>
+        <span class="burger-line h-[2px] w-5 rounded-full bg-white transition-all duration-300"></span>
+        <span class="burger-line h-[2px] w-5 rounded-full bg-white transition-all duration-300"></span>
+
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <ul id="mobileMenu"
+        aria-hidden="true"
+        class="invisible pointer-events-none absolute left-0 right-0 top-[calc(100%+12px)] z-50 origin-top translate-y-[-10px] scale-[0.98] rounded-[24px] border border-white/10 bg-shell p-3 font-poppins text-[12px] font-medium uppercase tracking-[.06em] text-white opacity-0 shadow-2xl shadow-black/30 backdrop-blur-xl transition-all duration-300 ease-out lg:hidden">
+
+      <li>
+        <a href="#works"
+           class="mobile-menu-link flex min-h-[46px] items-center justify-center rounded-xl bg-sand px-5 py-3 text-center text-white transition-all duration-200">
+          Works
+        </a>
+      </li>
+
+      <li>
+        <a href="#services"
+           class="mobile-menu-link flex min-h-[46px] items-center justify-center rounded-xl px-5 py-3 text-center text-[#e6e6e7] transition-all duration-200 hover:bg-white/10 hover:text-white">
+          Services
+        </a>
+      </li>
+
+      <li>
+        <a href="#materials"
+           class="mobile-menu-link flex min-h-[46px] items-center justify-center rounded-xl px-5 py-3 text-center text-[#e6e6e7] transition-all duration-200 hover:bg-white/10 hover:text-white">
+          Materials
+        </a>
+      </li>
+
+      <li>
+        <a href="#standards"
+           class="mobile-menu-link flex min-h-[46px] items-center justify-center rounded-xl px-5 py-3 text-center text-[#e6e6e7] transition-all duration-200 hover:bg-white/10 hover:text-white">
+          Standards
+        </a>
+      </li>
+
+      <li>
+        <a href="#contact"
+           class="mobile-menu-link flex min-h-[46px] items-center justify-center rounded-xl px-5 py-3 text-center text-[#e6e6e7] transition-all duration-200 hover:bg-white/10 hover:text-white">
+          Contact
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+</header>
+
+  <main>
+    <!-- ================= HERO TEXT + STATS ================= -->
+    <section class="mt-10 grid grid-cols-1 gap-8 md:mt-14 md:grid-cols-[1fr_auto] xl:mt-[69px]">
+
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-hair bg-white px-4 py-[7px] font-poppins text-[8.5px] font-medium uppercase tracking-[.06em] text-[#2a2c30] sm:text-[10px] xl:h-[29px] xl:py-0 xl:pl-[14px] xl:pr-[18px]">
+          <i class="h-[5px] w-[5px] shrink-0 rounded-full bg-ink"></i>
+          Est. 2014 &bull; Chartered Structural Contractors
+        </span>
+
+        <h1 class="mt-4 font-poppins leading-none sm:mt-[18px]">
+          <span class="block text-[clamp(46px,13.2vw,96px)] font-bold tracking-[-0.04em] text-ink md:text-[clamp(56px,6.67vw,96px)]">K BUILDERS</span>
+          <span class="block text-[clamp(46px,13.2vw,96px)] font-light tracking-[-0.03em] text-slate2 md:text-[clamp(56px,6.67vw,96px)]">ENCLAVE</span>
+        </h1>
+
+        <p class="mt-5 max-w-[540px] text-[11.5px] font-medium uppercase leading-[1.65] tracking-[.02em] text-mute sm:text-[12.5px] xl:mt-6 xl:text-[13px] xl:leading-[21px]">
+          Find your visionary home, explore turnkey engineering, and invest with absolute confidence through K Builders&mdash;your trusted structural master in Coimbatore.
+        </p>
+      </div>
+
+      <aside aria-label="Key numbers" class="flex gap-4 md:flex-col md:gap-5 xl:gap-6">
+        <div class="flex-1 border-l border-hair pl-3 md:flex-none md:border-l-0 md:border-r md:pl-0 md:pr-3.5 md:text-right">
+          <b class="block font-outfit text-[34px] font-extralight leading-none text-[#15171b] md:text-[40px] xl:text-[48px]">11+</b>
+          <small class="mt-2 block text-[8px] font-medium uppercase tracking-[.1em] text-mute xl:text-[9px]">Years of trust</small>
+        </div>
+        <div class="flex-1 border-l border-hair pl-3 md:flex-none md:border-l-0 md:border-r md:pl-0 md:pr-3.5 md:text-right">
+          <b class="block font-outfit text-[34px] font-extralight leading-none text-[#15171b] md:text-[40px] xl:text-[48px]">100+</b>
+          <small class="mt-2 block text-[8px] font-medium uppercase tracking-[.1em] text-mute xl:text-[9px]">Completed sites</small>
+        </div>
+        <div class="flex-1 border-l border-hair pl-3 md:flex-none md:border-l-0 md:border-r md:pl-0 md:pr-3.5 md:text-right">
+          <b class="block font-outfit text-[34px] font-extralight leading-none text-[#15171b] md:text-[40px] xl:text-[48px]">100%</b>
+          <small class="mt-2 block text-[8px] font-medium uppercase tracking-[.1em] text-mute xl:text-[9px]">Timely turnkey</small>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= HERO IMAGE ================= -->
+    <section id="works" class="mx-auto mt-10 max-w-[1272px] md:mt-14 xl:mt-16">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-gradient-to-b from-[#26335c] via-[#d9704a] to-[#14141a] sm:aspect-[16/10] lg:aspect-[1272/630] xl:rounded-[20px]">
+
+        <!-- fallback artwork (visible only if hero.jpg is missing) -->
+        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1272 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a3560"/><stop offset=".3" stop-color="#6d4b74"/>
+              <stop offset=".55" stop-color="#e0734a"/><stop offset=".7" stop-color="#f7a043"/>
+              <stop offset="1" stop-color="#2a2a35"/>
+            </linearGradient>
+            <pattern id="grid" width="46" height="62" patternUnits="userSpaceOnUse">
+              <rect width="46" height="62" fill="#4a4540"/>
+              <rect width="46" height="7" fill="#8d8780"/><rect width="6" height="62" fill="#8d8780"/>
+              <rect x="8" y="9" width="36" height="51" fill="#1b1a1d" opacity=".75"/>
+            </pattern>
+          </defs>
+          <rect width="1272" height="630" fill="url(#sky)"/>
+          <rect y="420" width="1272" height="210" fill="#23232b"/>
+          <g fill="#2f2e38">
+            <rect x="0" y="470" width="90" height="160"/><rect x="100" y="500" width="70" height="130"/>
+            <rect x="170" y="480" width="60" height="150"/><rect x="980" y="490" width="80" height="140"/>
+            <rect x="1070" y="470" width="90" height="160"/><rect x="1170" y="500" width="102" height="130"/>
+          </g>
+          <rect x="430" y="150" width="420" height="480" fill="url(#grid)"/>
+          <g fill="#3a3733">
+            <rect x="445" y="90" width="12" height="70"/><rect x="520" y="110" width="12" height="50"/>
+            <rect x="610" y="75" width="12" height="85"/><rect x="700" y="105" width="12" height="55"/>
+            <rect x="790" y="95" width="12" height="65"/>
+          </g>
+        </svg>
+
+        <!-- put your real photo next to this file as hero.jpg -->
+        <img src="assets/construction_image_400kb.webp" alt="K Builders structural construction at sunset"
+             class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+
+        <!-- overlay tags -->
+        <div class="absolute bottom-4 left-4 right-4 z-10 flex flex-col items-start gap-3 sm:bottom-6 sm:left-6 sm:flex-row sm:items-center sm:gap-5 xl:bottom-10 xl:left-10">
+          <div class="rounded-[14px] bg-[#ebebeb] px-5 py-[14px] xl:w-[259px]">
+            <small class="block text-[8.5px] font-medium uppercase tracking-[.12em] text-[#6a6d75] xl:text-[9.5px]">Future of living</small>
+            <b class="mt-1 block whitespace-nowrap text-[12.5px] font-semibold text-[#111] xl:text-[13px]">With K Builders &amp; Contractors</b>
+          </div>
+          <div class="inline-flex min-h-[33px] items-center gap-2 rounded-full bg-[#141416]/85 px-4 py-2 text-[8.5px] font-medium uppercase tracking-[.06em] text-white backdrop-blur-md xl:text-[9.5px]">
+            <i class="h-1.5 w-1.5 shrink-0 rounded-full bg-mint shadow-[0_0_8px_#2fd38b]"></i>
+            Trichy Rd / Sungam Junction &bull; ISO 9001:2015
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEARCH PANEL ================= -->
+    <section id="inquire" class="mb-12 mt-8 rounded-[18px] border border-hair bg-white md:mt-14 xl:mb-[104px] xl:mt-20">
+      <div class="flex h-[47px] items-center gap-7 overflow-x-auto border-b border-hair px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist">
+        <button class="tab relative flex h-full items-center whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[.06em] text-black xl:text-[9px]">
+          Residential Villas<span class="absolute -bottom-px left-0 h-px w-full bg-black"></span>
+        </button>
+        <button class="tab relative flex h-full items-center whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[.06em] text-[#5b5f69] xl:text-[9px]">Commercial Civil</button>
+        <button class="tab relative flex h-full items-center whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[.06em] text-[#5b5f69] xl:text-[9px]">Chartered Consultation</button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 px-5 pb-5 pt-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="flex h-[60px] flex-col justify-center rounded-xl border border-hair bg-field px-[18px]">
+          <small class="text-[8.5px] font-medium uppercase tracking-[.06em] text-[#8b8e97]">Service Scope</small>
+          <b class="mt-1.5 text-[12px] font-semibold text-[#16181c]">Turnkey Villa Construction</b>
+        </div>
+        <div class="flex h-[60px] flex-col justify-center rounded-xl border border-hair bg-field px-[18px]">
+          <small class="text-[8.5px] font-medium uppercase tracking-[.06em] text-[#8b8e97]">Region</small>
+          <b class="mt-1.5 text-[12px] font-semibold text-[#16181c]">Coimbatore &amp; South India</b>
+        </div>
+        <div class="flex h-[60px] flex-col justify-center rounded-xl border border-hair bg-field px-[18px]">
+          <small class="text-[8.5px] font-medium uppercase tracking-[.06em] text-[#8b8e97]">Base Rate</small>
+          <b class="mt-1.5 text-[12px] font-semibold text-[#16181c]">₹2,300 / Sq. Ft. Built-up</b>
+        </div>
+        <button class="flex h-[60px] items-center justify-center gap-1.5 rounded-xl bg-[#111214] font-poppins text-[10.5px] font-semibold uppercase tracking-[.08em] text-white transition hover:bg-sand sm:col-span-2 xl:col-span-1">
+          Initiate Project <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= HOW DOES IT WORK ================= -->
+<section id="process" class="bg-[#f6f9fc]">
+  <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-14 sm:px-6 md:pt-20 xl:px-10 xl:pb-[112px] xl:pt-[112px]">
+
+    <!-- heading row -->
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 xl:grid-cols-[1fr_572px]">
+      <div>
+        <h2 class="font-poppins text-[40px] font-bold uppercase leading-[.92] tracking-[-0.03em] text-ink sm:text-[46px] md:text-[clamp(40px,3.612vw,52px)]">
+          How does it<br>work?
+        </h2>
+        <a href="#watch" class="mt-5 inline-flex items-center gap-2 font-poppins text-[10px] font-semibold uppercase tracking-[.06em] text-ink xl:mt-6">
+          <i class="h-[5px] w-[5px] rounded-full bg-[#f4731f]"></i>Watch our process
+        </a>
+      </div>
+
+      <div class="md:justify-self-end xl:max-w-[572px]">
+        <p class="font-poppins text-[9.5px] font-semibold uppercase tracking-[.06em] text-[#6b7280] xl:text-[10px]">
+          Are you searching for a contractor or a builder?
+        </p>
+        <p class="mt-3 text-[13.5px] leading-[1.7] text-[#5b6270] xl:mt-4 xl:text-[14px] xl:leading-[24px]">
+          K Builder and Contractors and Traders, established in 2014, has completed over 25 projects, showcasing our expertise in the construction industry. Our dedicated team of chartered structural engineers and seasoned master artisans provides top-notch infrastructure services to meet our clients' needs, focusing on quality, durability, and computational efficiency.
+        </p>
+      </div>
+    </div>
+
+    <!-- video card -->
+    <div id="watch" class="relative mt-10 aspect-[4/3] overflow-hidden rounded-[20px] bg-[#14161d] ring-1 ring-black/5 sm:aspect-video md:mt-12 lg:aspect-[1360/418] xl:mt-[60px] xl:rounded-[24px]">
+
+      <!-- fallback artwork (visible only if house.jpg is missing) -->
+      <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1360 418" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#171d33"/><stop offset=".5" stop-color="#3a3350"/><stop offset="1" stop-color="#6a4b44"/>
+          </linearGradient>
+          <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c1d26"/><stop offset="1" stop-color="#0b0c10"/>
+          </linearGradient>
+          <pattern id="mull" width="60" height="90" patternUnits="userSpaceOnUse">
+            <rect width="60" height="90" fill="#f6b862"/><rect width="4" height="90" fill="#2b2622"/><rect width="60" height="4" fill="#2b2622"/>
+          </pattern>
+          <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <rect width="1360" height="418" fill="url(#dusk)"/>
+        <!-- far palms -->
+        <g fill="#0c1a12">
+          <ellipse cx="1180" cy="90" rx="90" ry="40"/><rect x="1176" y="90" width="8" height="200"/>
+          <ellipse cx="90" cy="110" rx="90" ry="46"/><rect x="86" y="110" width="9" height="200"/>
+          <ellipse cx="1290" cy="170" rx="80" ry="50"/>
+        </g>
+        <!-- house -->
+        <rect x="250" y="70" width="540" height="62" fill="#4b4b4e"/>
+        <rect x="200" y="128" width="640" height="12" fill="#2a2a2d"/>
+        <rect x="820" y="60" width="250" height="130" fill="#2b2b2e"/>
+        <rect x="850" y="84" width="170" height="70" fill="#f3b25b"/>
+        <rect x="290" y="140" width="520" height="100" fill="url(#mull)"/>
+        <rect x="560" y="150" width="130" height="85" fill="#e98d3c" opacity=".85"/>
+        <rect x="190" y="240" width="720" height="22" fill="#3d3a38"/>
+        <!-- water -->
+        <rect y="262" width="1360" height="156" fill="url(#pond)"/>
+        <rect x="320" y="285" width="470" height="70" fill="#f6b862" opacity=".28" filter="url(#blur)"/>
+        <!-- foliage -->
+        <g fill="#14301f">
+          <ellipse cx="60" cy="350" rx="180" ry="90"/><ellipse cx="260" cy="400" rx="170" ry="50"/>
+          <ellipse cx="1300" cy="340" rx="200" ry="100"/><ellipse cx="1060" cy="405" rx="190" ry="50"/>
+        </g>
+        <g fill="#2c6a3c" opacity=".7">
+          <ellipse cx="90" cy="320" rx="70" ry="30"/><ellipse cx="1260" cy="310" rx="80" ry="34"/>
+          <ellipse cx="1120" cy="380" rx="60" ry="22"/>
+        </g>
+      </svg>
+
+      <img src="assets/Image_52_400KB.webp" alt="Modern villa built by K Builders at dusk" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
+
+      <!-- play button -->
+      <!-- <button aria-label="Play video" class="absolute left-1/2 top-1/2 flex h-[52px] w-[52px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[12px] bg-[#f4731f] shadow-[0_8px_30px_rgba(244,115,31,.35)] transition hover:scale-105 sm:h-[60px] sm:w-[60px] xl:h-[64px] xl:w-[64px] xl:rounded-[14px]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.6-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z"/></svg>
+      </button> -->
+
+      <!-- caption -->
+      <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-auto xl:bottom-6">
+        <span class="inline-flex min-h-[29px] items-center rounded-lg bg-black/60 px-4 py-2 font-poppins text-[8.5px] font-semibold uppercase leading-snug tracking-[.14em] text-white backdrop-blur-md sm:px-5 sm:text-[9.5px] xl:text-[10px]">
+          Monolithic craftsmanship &bull; Zero compromise
+        </span>
+      </div>
+    </div>
+
+    <!-- stat cards -->
+    <div class="mt-8 grid grid-cols-1 gap-4 md:mt-10 md:grid-cols-3 xl:mt-12 xl:gap-6">
+      <article class="flex min-h-[150px] flex-col items-center justify-center rounded-2xl border border-[#ebedf1] bg-white px-6 py-8 text-center xl:min-h-[176px]">
+        <b class="font-poppins text-[40px] font-bold leading-none tracking-[-0.02em] text-ink xl:text-[44px]">2014</b>
+        <span class="mt-3 font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f0a86a] xl:text-[9.5px]">Year founded</span>
+        <p class="mt-3 max-w-[280px] text-[11px] leading-[1.45] text-[#7b8190]">Over a decade of civil engineering excellence in Coimbatore</p>
+      </article>
+      <article class="flex min-h-[150px] flex-col items-center justify-center rounded-2xl border border-[#ebedf1] bg-white px-6 py-8 text-center xl:min-h-[176px]">
+        <b class="font-poppins text-[40px] font-bold leading-none tracking-[-0.02em] text-ink xl:text-[44px]">25+</b>
+        <span class="mt-3 font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f0a86a] xl:text-[9.5px]">Projects completed</span>
+        <p class="mt-3 max-w-[280px] text-[11px] leading-[1.45] text-[#7b8190]">Villas, commercial enclaves, and turnkey corporate sites</p>
+      </article>
+      <article class="flex min-h-[150px] flex-col items-center justify-center rounded-2xl border border-[#ebedf1] bg-white px-6 py-8 text-center xl:min-h-[176px]">
+        <b class="font-poppins text-[40px] font-bold leading-none tracking-[-0.02em] text-ink xl:text-[44px]">11+</b>
+        <span class="mt-3 font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f0a86a] xl:text-[9.5px]">Years of trust</span>
+        <p class="mt-3 max-w-[280px] text-[11px] leading-[1.45] text-[#7b8190]">Uncompromising structural stability and verified compliance</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= COMPLETE CONSTRUCTION SOLUTIONS ================= -->
+<section id="services" class="bg-[#f4f5f7]">
+  <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-14 sm:px-6 md:pt-20 xl:px-10 xl:pb-[88px] xl:pt-[104px]">
+
+    <!-- heading row -->
+    <div class="grid grid-cols-1 items-end gap-6 md:grid-cols-[1fr_auto] md:gap-10">
+      <div>
+        <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.14em] text-[#f1b27c]">03 &bull; Structural Capabilities</p>
+        <h2 class="mt-3 font-poppins text-[clamp(32px,9vw,40px)] font-bold uppercase leading-[.9] tracking-[-0.03em] text-ink md:text-[clamp(32px,3.333vw,48px)]">
+          Complete construction<br>solutions.
+        </h2>
+      </div>
+      <p class="max-w-[447px] text-[13.5px] leading-[1.7] text-[#5b6270] xl:text-[14px] xl:leading-[24px]">
+        End-to-end architectural and infrastructure mastery tailored for residential and commercial excellence across Tamil Nadu.
+      </p>
+    </div>
+
+    <!-- cards -->
+    <div class="mt-9 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:mt-[46px] xl:gap-y-9">
+
+      <!-- 01 -->
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e9ebef] bg-white">
+        <div class="relative h-[210px] overflow-hidden bg-[#1c2438] sm:h-[220px] xl:h-[240px]">
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 437 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a78"/><stop offset=".45" stop-color="#c98a63"/><stop offset="1" stop-color="#0f1a12"/></linearGradient></defs>
+            <rect width="437" height="240" fill="url(#c1)"/>
+            <path d="M0 110 L90 85 L200 105 L330 80 L437 100 V150 H0Z" fill="#26324a"/>
+            <rect x="80" y="112" width="280" height="14" fill="#3b3b3d"/><rect x="105" y="126" width="230" height="38" fill="#f3b25b"/>
+            <rect x="70" y="164" width="300" height="8" fill="#2c2a28"/>
+            <rect y="176" width="437" height="64" fill="#0d1710"/>
+            <g fill="#173a23"><ellipse cx="40" cy="170" rx="80" ry="55"/><ellipse cx="400" cy="170" rx="80" ry="55"/><ellipse cx="220" cy="225" rx="200" ry="25"/></g>
+          </svg>
+          <img src="assets/Image_53_400KB.webp" alt="New home construction" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+          <span class="absolute right-3 top-3 inline-flex h-[25px] items-center rounded-md bg-black px-3 font-poppins text-[9px] font-semibold uppercase tracking-[.1em] text-white">Spec &bull; 01</span>
+        </div>
+        <div class="flex flex-1 flex-col px-6 pb-6 pt-8">
+          <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f1b27c]">Turnkey Development</p>
+          <h3 class="mt-3 font-poppins text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">New Home Construction</h3>
+          <p class="mb-6 mt-1 max-w-[350px] text-[12px] leading-[19px] text-[#6b7280]">Custom turnkey villa architecture tailored from master site layout, soil testing, and seismic RCC structural framing to interior finish and handover.</p>
+          <div class="mt-auto flex items-center justify-between border-t border-[#eceef1] pt-[18px]">
+            <span class="font-poppins text-[10px] font-semibold uppercase tracking-[.06em] text-[#1a1a1a]">Class-A Standard</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e9ebef] bg-white">
+        <div class="relative h-[210px] overflow-hidden bg-[#3b5a6b] sm:h-[220px] xl:h-[240px]">
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 437 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa7c4"/><stop offset="1" stop-color="#3a5566"/></linearGradient>
+              <pattern id="p2" width="30" height="22" patternUnits="userSpaceOnUse"><rect width="30" height="22" fill="#d9d3c7"/><rect y="16" width="30" height="6" fill="#7a5436"/><rect x="5" y="3" width="20" height="11" fill="#2b3c4a"/></pattern>
+            </defs>
+            <rect width="437" height="240" fill="url(#c2)"/>
+            <rect x="40" y="40" width="150" height="150" fill="url(#p2)"/><rect x="250" y="55" width="150" height="135" fill="url(#p2)"/>
+            <rect y="190" width="437" height="50" fill="#2a3a2c"/>
+            <g fill="#1a3a22"><ellipse cx="60" cy="200" rx="70" ry="30"/><ellipse cx="220" cy="215" rx="90" ry="22"/><ellipse cx="390" cy="200" rx="70" ry="30"/></g>
+          </svg>
+          <img src="assets/Image_54_400KB.webp" alt="Residential construction" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+          <span class="absolute right-3 top-3 inline-flex h-[25px] items-center rounded-md bg-black px-3 font-poppins text-[9px] font-semibold uppercase tracking-[.1em] text-white">Spec &bull; 02</span>
+        </div>
+        <div class="flex flex-1 flex-col px-6 pb-6 pt-8">
+          <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f1b27c]">Enclave Engineering</p>
+          <h3 class="mt-3 font-poppins text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Residential Construction</h3>
+          <p class="mb-6 mt-1 max-w-[350px] text-[12px] leading-[19px] text-[#6b7280]">Gated residential communities, modern duplex homes, and multi-family living environments built with modular structural consistency and acoustic insulation.</p>
+          <div class="mt-auto flex items-center justify-between border-t border-[#eceef1] pt-[18px]">
+            <span class="font-poppins text-[10px] font-semibold uppercase tracking-[.06em] text-[#1a1a1a]">Multi-Floor RCC</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e9ebef] bg-white">
+        <div class="relative h-[210px] overflow-hidden bg-[#2a3a63] sm:h-[220px] xl:h-[240px]">
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 437 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="c3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a63"/><stop offset="1" stop-color="#8a5f6b"/></linearGradient>
+              <pattern id="p3" width="18" height="16" patternUnits="userSpaceOnUse"><rect width="18" height="16" fill="#1d2838"/><rect x="2" y="2" width="14" height="10" fill="#f3c27a" opacity=".85"/></pattern>
+            </defs>
+            <rect width="437" height="240" fill="url(#c3)"/>
+            <rect x="120" y="0" width="210" height="215" fill="url(#p3)"/>
+            <rect x="330" y="30" width="107" height="190" fill="#1a2434"/>
+            <rect y="212" width="437" height="28" fill="#0e131c"/>
+            <rect x="190" y="190" width="70" height="25" fill="#f3c27a" opacity=".6"/>
+          </svg>
+          <img src="assets/Image_3_2_400KB.webp" alt="Commercial construction" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+          <span class="absolute right-3 top-3 inline-flex h-[25px] items-center rounded-md bg-black px-3 font-poppins text-[9px] font-semibold uppercase tracking-[.1em] text-white">Spec &bull; 03</span>
+        </div>
+        <div class="flex flex-1 flex-col px-6 pb-6 pt-8">
+          <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f1b27c]">Institutional Infrastructure</p>
+          <h3 class="mt-3 font-poppins text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Commercial Construction</h3>
+          <p class="mb-6 mt-1 max-w-[350px] text-[12px] leading-[19px] text-[#6b7280]">Retail showrooms, executive corporate headquarters, warehousing hubs, and high-load commercial facilities built for rigorous utility and footfall.</p>
+          <div class="mt-auto flex items-center justify-between border-t border-[#eceef1] pt-[18px]">
+            <span class="font-poppins text-[10px] font-semibold uppercase tracking-[.06em] text-[#1a1a1a]">High-Load Civil</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e9ebef] bg-white">
+        <div class="relative h-[210px] overflow-hidden bg-[#1b1a18] sm:h-[220px] xl:h-[240px]">
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 437 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="437" height="240" fill="#1b1a18"/>
+            <rect x="150" y="40" width="140" height="170" fill="#4a4540" opacity=".55"/>
+            <g stroke="#2a2420" stroke-width="22"><path d="M10 10 L430 230"/><path d="M430 10 L10 230"/></g>
+            <rect x="0" y="0" width="30" height="240" fill="#0f0e0d"/><rect x="407" y="0" width="30" height="240" fill="#0f0e0d"/>
+            <g fill="#f3c27a"><circle cx="70" cy="30" r="3"/><circle cx="130" cy="28" r="3"/><circle cx="190" cy="26" r="3"/><circle cx="250" cy="26" r="3"/><circle cx="310" cy="28" r="3"/><circle cx="370" cy="30" r="3"/></g>
+          </svg>
+          <img src="assets/Image_4_2_400KB.webp" alt="Renovation and retrofitting" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+          <span class="absolute right-3 top-3 inline-flex h-[25px] items-center rounded-md bg-black px-3 font-poppins text-[9px] font-semibold uppercase tracking-[.1em] text-white">Spec &bull; 04</span>
+        </div>
+        <div class="flex flex-1 flex-col px-6 pb-6 pt-8">
+          <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f1b27c]">Spatial Transformation</p>
+          <h3 class="mt-3 font-poppins text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Renovation &amp; Retrofitting</h3>
+          <p class="mb-6 mt-1 max-w-[350px] text-[12px] leading-[19px] text-[#6b7280]">Structural load recalculation, floor-plan open transformations, exterior facade redesigns, and waterproofing remediation for legacy structures.</p>
+          <div class="mt-auto flex items-center justify-between border-t border-[#eceef1] pt-[18px]">
+            <span class="font-poppins text-[10px] font-semibold uppercase tracking-[.06em] text-[#1a1a1a]">Retrofit Mastery</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e9ebef] bg-white">
+        <div class="relative h-[210px] overflow-hidden bg-[#3a2a20] sm:h-[220px] xl:h-[240px]">
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 437 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="c5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a468"/><stop offset=".25" stop-color="#4a3626"/><stop offset="1" stop-color="#2a1e16"/></linearGradient></defs>
+            <rect width="437" height="240" fill="url(#c5)"/>
+            <rect x="0" y="0" width="105" height="190" fill="#1d1511"/>
+            <g fill="#f3b25b" opacity=".9"><rect x="10" y="40" width="85" height="4"/><rect x="10" y="85" width="85" height="4"/><rect x="10" y="130" width="85" height="4"/></g>
+            <rect x="330" y="50" width="107" height="120" fill="#1a1f2a"/>
+            <rect x="190" y="125" width="60" height="45" fill="#e98d3c" opacity=".9"/>
+            <rect x="105" y="165" width="260" height="40" rx="8" fill="#14110f"/>
+            <rect y="205" width="437" height="35" fill="#3a2e27"/>
+          </svg>
+          <img src="assets/Image_1_3_400KB.webp" alt="Interior works and finish" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+          <span class="absolute right-3 top-3 inline-flex h-[25px] items-center rounded-md bg-black px-3 font-poppins text-[9px] font-semibold uppercase tracking-[.1em] text-white">Spec &bull; 05</span>
+        </div>
+        <div class="flex flex-1 flex-col px-6 pb-6 pt-8">
+          <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f1b27c]">Bespoke Millwork</p>
+          <h3 class="mt-3 font-poppins text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Interior Works &amp; Finish</h3>
+          <p class="mb-6 mt-1 max-w-[350px] text-[12px] leading-[19px] text-[#6b7280]">Custom cabinetry woodwork, precision acoustic ceilings, bookmatched stone masonry, and architectural smart lighting installations.</p>
+          <div class="mt-auto flex items-center justify-between border-t border-[#eceef1] pt-[18px]">
+            <span class="font-poppins text-[10px] font-semibold uppercase tracking-[.06em] text-[#1a1a1a]">Turnkey Millwork</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-[#e9ebef] bg-white">
+        <div class="relative h-[210px] overflow-hidden bg-[#6b5a48] sm:h-[220px] xl:h-[240px]">
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 437 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="437" height="240" fill="#5e4e3e"/>
+            <rect y="0" width="437" height="60" fill="#3a3330"/>
+            <g transform="rotate(-8 200 130)"><rect x="40" y="70" width="320" height="120" fill="#e6dcc3"/>
+              <g stroke="#8a7a5e" stroke-width="1"><path d="M60 100h280M60 125h280M60 150h280M100 80v100M180 80v100M260 80v100"/></g></g>
+            <rect x="170" y="165" width="120" height="30" rx="3" fill="#1a1a1a" transform="rotate(-6 230 180)"/>
+            <g fill="#bdb8ae"><rect x="330" y="100" width="28" height="28"/><rect x="362" y="92" width="28" height="28"/><rect x="345" y="130" width="28" height="28"/></g>
+          </svg>
+          <img src="assets/Image_2_2_400KB.webp" alt="Building consultation" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()">
+          <span class="absolute right-3 top-3 inline-flex h-[25px] items-center rounded-md bg-black px-3 font-poppins text-[9px] font-semibold uppercase tracking-[.1em] text-white">Spec &bull; 06</span>
+        </div>
+        <div class="flex flex-1 flex-col px-6 pb-6 pt-8">
+          <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.12em] text-[#f1b27c]">Statutory &amp; Audit</p>
+          <h3 class="mt-3 font-poppins text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Building Consultation</h3>
+          <p class="mb-6 mt-1 max-w-[350px] text-[12px] leading-[19px] text-[#6b7280]">Structural integrity audits, statutory LPA/DTCP approval guidance, exact itemized BOQ estimations, and thermal efficiency audits.</p>
+          <div class="mt-auto flex items-center justify-between border-t border-[#eceef1] pt-[18px]">
+            <span class="font-poppins text-[10px] font-semibold uppercase tracking-[.06em] text-[#1a1a1a]">Chartered Audit</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="transition group-hover:translate-x-1"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHOOSE YOUR WALLING MATERIAL ================= -->
+<section id="materials" class="bg-[#f6f9fc]">
+  <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-14 sm:px-6 md:pt-20 xl:px-10 xl:pb-[100px] xl:pt-[104px]">
+
+    <!-- heading row -->
+    <div class="grid grid-cols-1 items-end gap-6 md:grid-cols-[1fr_auto] md:gap-10">
+      <div>
+        <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.14em] text-[#f1b27c]">04 &bull; Material Provenance</p>
+        <h2 class="mt-3 font-poppins text-[clamp(32px,9vw,40px)] font-bold uppercase leading-[.9] tracking-[-0.03em] text-ink md:text-[clamp(32px,3.333vw,48px)]">
+          Choose your walling<br>material.
+        </h2>
+      </div>
+      <p class="max-w-[447px] text-[13.5px] leading-[1.7] text-[#5b6270] xl:text-[14px] xl:leading-[24px]">
+        Engineered thermal efficiency, compressive strength, and lasting endurance tailored for the South Indian climate.
+      </p>
+    </div>
+
+    <!-- material cards -->
+    <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:mt-[46px] xl:grid-cols-4">
+
+      <!-- AAC -->
+      <article class="flex flex-col rounded-[14px] border border-[#e8ebf0] bg-white p-6 lg:min-h-[370px]">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex h-[18px] items-center rounded-[5px] bg-[#f1f2f4] px-2 font-poppins text-[8.5px] font-semibold uppercase tracking-[.06em] text-[#2b2d31]">AAC-Tech</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg>
+        </div>
+        <h3 class="mt-5 font-poppins text-[18px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">AAC Block</h3>
+        <p class="mt-2 text-[9px] font-medium uppercase leading-[11px] tracking-[.08em] text-[#9aa0ab]">Autoclaved Aerated</p>
+        <p class="mb-8 mt-3.5 max-w-[250px] text-[11.5px] leading-5 text-[#6b7280]">Ultra-lightweight cellular concrete blocks offering superior thermal resistance, fast structural assembly, and exceptional sound dampening properties.</p>
+        <dl class="mt-auto border-t border-[#eceef1] pt-3 text-[10.5px]">
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Density</dt><dd class="font-semibold text-ink">550-650 kg/m³</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Thermal Cond.</dt><dd class="font-semibold text-[#f1a468]">0.16 W/m-K</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Ideal For</dt><dd class="font-semibold text-ink">High-Rise / Villas</dd></div>
+        </dl>
+      </article>
+
+      <!-- Porotherm (highlighted) -->
+      <article class="relative flex flex-col rounded-[14px] border border-[#f1b27c] bg-white p-6 shadow-[0_10px_30px_rgba(241,178,124,.22)] sm:mt-0 xl:pt-8 lg:min-h-[370px]">
+        <span class="absolute -top-[9px] left-1/2 inline-flex h-[18px] -translate-x-1/2 items-center whitespace-nowrap rounded-[5px] bg-[#f3b98b] px-3 font-poppins text-[8.5px] font-semibold uppercase tracking-[.1em] text-white">Climate Choice</span>
+        <div class="flex items-start justify-between">
+          <span class="inline-flex h-[18px] items-center rounded-[5px] bg-[#fdf0e2] px-2 font-poppins text-[8.5px] font-semibold uppercase tracking-[.06em] text-[#f1a468]">Poro-Clay</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0zM12 9v8M16 6h3M16 9h2"/></svg>
+        </div>
+        <h3 class="mt-5 font-poppins text-[18px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Porotherm Block</h3>
+        <p class="mt-2 text-[9px] font-medium uppercase leading-[11px] tracking-[.08em] text-[#9aa0ab]">Perforated Natural Clay</p>
+        <p class="mb-8 mt-3.5 max-w-[250px] text-[11.5px] leading-5 text-[#6b7280]">Precision engineered hollow clay technology that keeps indoor temperatures 3-5°C cooler, drastically reducing HVAC electrical costs year-round.</p>
+        <dl class="mt-auto border-t border-[#eceef1] pt-3 text-[10.5px]">
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Density</dt><dd class="font-semibold text-ink">690-790 kg/m³</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Thermal Cond.</dt><dd class="font-semibold text-[#f1a468]">0.24 W/m-K</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Ideal For</dt><dd class="font-semibold text-ink">Eco Luxury Living</dd></div>
+        </dl>
+      </article>
+
+      <!-- Fly Ash -->
+      <article class="flex flex-col rounded-[14px] border border-[#e8ebf0] bg-white p-6 lg:min-h-[370px]">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex h-[18px] items-center rounded-[5px] bg-[#f1f2f4] px-2 font-poppins text-[8.5px] font-semibold uppercase tracking-[.06em] text-[#2b2d31]">Fly-Ash</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M18 2v4h-4M6 22v-4h4"/></svg>
+        </div>
+        <h3 class="mt-5 font-poppins text-[18px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Fly Ash Block</h3>
+        <p class="mt-2 text-[9px] font-medium uppercase leading-[11px] tracking-[.08em] text-[#9aa0ab]">Engineered Composite</p>
+        <p class="mb-8 mt-3.5 max-w-[250px] text-[11.5px] leading-5 text-[#6b7280]">High compressive density blocks engineered with recycled mineral byproducts. Extreme dimensional uniformity requires minimal external plastering.</p>
+        <dl class="mt-auto border-t border-[#eceef1] pt-3 text-[10.5px]">
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Density</dt><dd class="font-semibold text-ink">1700-1850 kg/m³</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Thermal Cond.</dt><dd class="font-semibold text-[#f1a468]">0.90 W/m-K</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Ideal For</dt><dd class="font-semibold text-ink">Commercial Enclaves</dd></div>
+        </dl>
+      </article>
+
+      <!-- Red Brick -->
+      <article class="flex flex-col rounded-[14px] border border-[#e8ebf0] bg-white p-6 lg:min-h-[370px]">
+        <div class="flex items-start justify-between">
+          <span class="inline-flex h-[18px] items-center rounded-[5px] bg-[#f1f2f4] px-2 font-poppins text-[8.5px] font-semibold uppercase tracking-[.06em] text-[#2b2d31]">Clay-Kiln</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10M3 20h18M8 20v-6h8v6M12 4v3"/></svg>
+        </div>
+        <h3 class="mt-5 font-poppins text-[18px] font-bold leading-[1.2] tracking-[-0.01em] text-ink">Red Brick</h3>
+        <p class="mt-2 text-[9px] font-medium uppercase leading-[11px] tracking-[.08em] text-[#9aa0ab]">Kiln-Fired Natural Clay</p>
+        <p class="mb-8 mt-3.5 max-w-[250px] text-[11.5px] leading-5 text-[#6b7280]">Timeless artisanal masonry with high thermal mass, exceptional load endurance, and permanent resistance to moisture penetration and weathering.</p>
+        <dl class="mt-auto border-t border-[#eceef1] pt-3 text-[10.5px]">
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Density</dt><dd class="font-semibold text-ink">1600-1900 kg/m³</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Thermal Cond.</dt><dd class="font-semibold text-[#f1a468]">0.81 W/m-K</dd></div>
+          <div class="flex h-[25px] items-center justify-between"><dt class="text-[#6b7280]">Ideal For</dt><dd class="font-semibold text-ink">Heritage Villas</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <!-- consult banner -->
+    <div class="mt-8 flex flex-col gap-5 rounded-2xl border border-[#e8ebf0] bg-white px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 xl:mt-10">
+      <div class="flex items-center gap-3.5">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+        <div>
+          <h4 class="font-poppins text-[13px] font-semibold leading-[1.3] text-ink sm:text-[13.5px]">Unsure which walling material suits your site?</h4>
+          <p class="mt-0.5 text-[10.5px] leading-[1.5] text-[#7b8190] sm:text-[11px]">Our structural engineers conduct complimentary thermal and load calculations during consultation.</p>
+        </div>
+      </div>
+      <a href="#contact" class="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-black px-6 font-poppins text-[9px] font-semibold uppercase tracking-[.08em] text-white transition hover:bg-[#f1a468] sm:w-[197px] sm:px-0">Consult an Engineer</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= QUALITY FROM THE GROUND UP ================= -->
+<section id="standards" class="bg-[#f4f5f8]">
+  <div class="mx-auto max-w-[1440px] px-4 pb-16 pt-14 sm:px-6 md:pt-20 xl:px-10 xl:pb-[100px] xl:pt-[96px]">
+
+    <!-- heading row -->
+    <div class="grid grid-cols-1 items-end gap-6 md:grid-cols-[1fr_auto] md:gap-10">
+      <div>
+        <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.14em] text-[#f1b27c]">05 &bull; Turnkey Deliverables</p>
+        <h2 class="mt-3 font-poppins text-[clamp(32px,9vw,40px)] font-bold uppercase leading-[.9] tracking-[-0.03em] text-ink md:text-[clamp(32px,3.333vw,48px)]">
+          Quality from the ground<br class="hidden sm:block"> up.
+        </h2>
+      </div>
+      <p class="max-w-[380px] text-[13.5px] leading-[1.7] text-[#5b6270] xl:text-[14px] xl:leading-[24px]">
+        Every fundamental structural phase meticulously monitored with laboratory material tests and zero compromises.
+      </p>
+    </div>
+
+    <!-- phase cards -->
+    <div class="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:mt-[46px] xl:gap-6">
+
+      <article class="flex flex-col rounded-[14px] border border-[#eceef2] bg-white px-6 pb-6 pt-7 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+        <div class="flex items-center justify-between">
+          <b class="font-poppins text-[28px] font-bold leading-none text-[#efbd8d]">01</b>
+          <span class="text-[9px] font-semibold uppercase tracking-[.06em] text-[#8b9099]">Phase I &bull; Base</span>
+        </div>
+        <h3 class="mt-6 font-poppins text-[16px] font-bold leading-[1.2] text-ink">Structure &amp; Foundation</h3>
+        <p class="mb-6 mt-3 max-w-[350px] text-[12.5px] leading-5 text-[#6b7280]">RCC framed structure designed strictly per IS 456 &amp; 1893 seismic standards. Primary Tata Tiscon / JSW Fe550D TMT rebar with anti-termite subterranean barrier.</p>
+        <p class="mt-auto border-t border-[#eceef1] pt-[18px] font-poppins text-[9px] font-semibold uppercase leading-3 tracking-[.06em] text-[#f1b27c]">Includes soil bore test &amp; PCC</p>
+      </article>
+
+      <article class="flex flex-col rounded-[14px] border border-[#eceef2] bg-white px-6 pb-6 pt-7 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+        <div class="flex items-center justify-between">
+          <b class="font-poppins text-[28px] font-bold leading-none text-[#efbd8d]">02</b>
+          <span class="text-[9px] font-semibold uppercase tracking-[.06em] text-[#8b9099]">Phase II &bull; Envelope</span>
+        </div>
+        <h3 class="mt-6 font-poppins text-[16px] font-bold leading-[1.2] text-ink">Masonry &amp; Plastering</h3>
+        <p class="mb-6 mt-3 max-w-[350px] text-[12.5px] leading-5 text-[#6b7280]">Precision jointing with client-selected AAC/Porotherm/Red Brick blocks. Double-coat sand-face waterproof exterior plastering and ultra-smooth Saint-Gobain gypsum plaster.</p>
+        <p class="mt-auto border-t border-[#eceef1] pt-[18px] font-poppins text-[9px] font-semibold uppercase leading-3 tracking-[.06em] text-[#f1b27c]">Curing period &gt; 21 days</p>
+      </article>
+
+      <article class="flex flex-col rounded-[14px] border border-[#eceef2] bg-white px-6 pb-6 pt-7 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+        <div class="flex items-center justify-between">
+          <b class="font-poppins text-[28px] font-bold leading-none text-[#efbd8d]">03</b>
+          <span class="text-[9px] font-semibold uppercase tracking-[.06em] text-[#8b9099]">Phase III &bull; Span</span>
+        </div>
+        <h3 class="mt-6 font-poppins text-[16px] font-bold leading-[1.2] text-ink">RCC Architectural Details</h3>
+        <p class="mb-6 mt-3 max-w-[350px] text-[12.5px] leading-5 text-[#6b7280]">Engineered cantilevered tie-beams, columns, heavy load-bearing lintels, water-proofed roof slabs, and monolithic custom concrete staircases with expansion joints.</p>
+        <p class="mt-auto border-t border-[#eceef1] pt-[18px] font-poppins text-[9px] font-semibold uppercase leading-3 tracking-[.06em] text-[#f1b27c]">M25 grade ready-mix concrete</p>
+      </article>
+
+      <article class="flex flex-col rounded-[14px] border border-[#eceef2] bg-white px-6 pb-6 pt-7 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+        <div class="flex items-center justify-between">
+          <b class="font-poppins text-[28px] font-bold leading-none text-[#efbd8d]">04</b>
+          <span class="text-[9px] font-semibold uppercase tracking-[.06em] text-[#8b9099]">Phase IV &bull; Apertures</span>
+        </div>
+        <h3 class="mt-6 font-poppins text-[16px] font-bold leading-[1.2] text-ink">Doors &amp; Fenestration</h3>
+        <p class="mb-6 mt-3 max-w-[350px] text-[12.5px] leading-5 text-[#6b7280]">First-class Seasoned Teakwood entrance doors with smart biometric locks. High-grade Kommerling UPVC or Saint-Gobain toughened aluminium double-glazed sliding windows.</p>
+        <p class="mt-auto border-t border-[#eceef1] pt-[18px] font-poppins text-[9px] font-semibold uppercase leading-3 tracking-[.06em] text-[#f1b27c]">Acoustic &amp; weatherproof sealed</p>
+      </article>
+
+      <article class="flex flex-col rounded-[14px] border border-[#eceef2] bg-white px-6 pb-6 pt-7 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+        <div class="flex items-center justify-between">
+          <b class="font-poppins text-[28px] font-bold leading-none text-[#efbd8d]">05</b>
+          <span class="text-[9px] font-semibold uppercase tracking-[.06em] text-[#8b9099]">Phase V &bull; System</span>
+        </div>
+        <h3 class="mt-6 font-poppins text-[16px] font-bold leading-[1.2] text-ink">Electrical Engineering</h3>
+        <p class="mb-6 mt-3 max-w-[350px] text-[12.5px] leading-5 text-[#6b7280]">Finolex / Havells multi-strand fire-retardant concealed conduit wiring. Legrand / Schneider modular switches, dual RCCB leakage breakers, and provision for EV fast chargers.</p>
+        <p class="mt-auto border-t border-[#eceef1] pt-[18px] font-poppins text-[9px] font-semibold uppercase leading-3 tracking-[.06em] text-[#f1b27c]">3-phase modular distribution</p>
+      </article>
+
+      <article class="flex flex-col rounded-[14px] border border-[#eceef2] bg-white px-6 pb-6 pt-7 shadow-[0_1px_2px_rgba(16,24,40,.04)]">
+        <div class="flex items-center justify-between">
+          <b class="font-poppins text-[28px] font-bold leading-none text-[#efbd8d]">06</b>
+          <span class="text-[9px] font-semibold uppercase tracking-[.06em] text-[#8b9099]">Phase VI &bull; Sanitary</span>
+        </div>
+        <h3 class="mt-6 font-poppins text-[16px] font-bold leading-[1.2] text-ink">Plumbing &amp; Hydro Works</h3>
+        <p class="mb-6 mt-3 max-w-[350px] text-[12.5px] leading-5 text-[#6b7280]">Ashirvad / Astral CPVC hot &amp; cold water pressurized circulation. Kohler / Jaquar concealed diverters, water-efficient rimless WCs, and 10,000L underground concrete sump.</p>
+        <p class="mt-auto border-t border-[#eceef1] pt-[18px] font-poppins text-[9px] font-semibold uppercase leading-3 tracking-[.06em] text-[#f1b27c]">Pressure tested hydro grid</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= YOUR DREAM HOME STARTS HERE ================= -->
+<section id="estimate" class="bg-[#f6f9fc]">
+  <div class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 md:py-16 xl:px-10 xl:pb-[88px] xl:pt-[92px]">
+
+    <div class="mx-auto flex max-w-[1203px] flex-col gap-8 rounded-[18px] border-[1.5px] border-[#efc297] bg-white px-6 py-8 shadow-[0_10px_40px_rgba(241,178,124,.12)] sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12 lg:py-14">
+
+      <!-- left -->
+      <div class="min-w-0 lg:max-w-[540px] lg:flex-1">
+        <span class="inline-flex h-6 items-center rounded-[5px] bg-black px-3 font-poppins text-[8.5px] font-semibold uppercase tracking-[.1em] text-white">Transparent Value Matrix</span>
+
+        <h2 class="mt-3 font-poppins text-[clamp(28px,7.4vw,36px)] font-bold uppercase leading-[1.05] tracking-[-0.03em] text-ink sm:text-[36px]">
+          Your dream home starts <br class="hidden sm:block">here.
+        </h2>
+
+        <p class="mt-3.5 max-w-[540px] text-[12.5px] leading-[23px] text-[#6b7280]">
+          Approximate standard rate for turnkey premium residential construction in Coimbatore and nearby regions. Includes architectural floor-plans, structural engineering, high-tensile materials, certified labor, and turnkey interior handover.
+        </p>
+
+        <div class="mt-6 flex items-center gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+          <span class="font-poppins text-[10px] font-semibold uppercase tracking-[.03em] text-black">Quality construction. Lasting value.</span>
+        </div>
+      </div>
+
+      <!-- right: rate panel -->
+      <div class="flex w-full shrink-0 flex-col items-center rounded-[14px] border border-[#e8ebf0] bg-[#f7f8fa] px-6 pb-[34px] pt-[34px] text-center sm:px-[34px] lg:w-[336px]">
+        <p class="font-poppins text-[9px] font-medium uppercase leading-[11px] tracking-[.1em] text-[#9aa0ab]">Base Contract Rate</p>
+        <p class="mt-4 font-poppins text-[clamp(36px,10vw,42px)] font-bold leading-none tracking-[-0.02em] text-ink sm:text-[42px]">₹2,300/-</p>
+        <p class="mt-3 font-poppins text-[8.5px] font-semibold uppercase leading-[11px] tracking-[.1em] text-[#6b7280]">Per Sq. Ft. Built-up</p>
+        <a href="#inquire" class="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#e8b98a] px-4 font-poppins text-[9px] font-semibold uppercase tracking-[.08em] text-white transition hover:bg-[#dfa86f]">Get your project estimate</a>
+        <p class="mt-2.5 text-[9.5px] leading-3 text-[#9aa0ab]">*Excludes statutory municipal sanction fees</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= LET'S BUILD SOMETHING GREAT ================= -->
+<section id="contact" class="bg-white">
+  <div class="mx-auto max-w-[1440px] px-4 pb-14 pt-14 sm:px-6 md:pt-16 xl:px-10 xl:pb-14 xl:pt-20">
+
+    <!-- heading -->
+    <p class="font-poppins text-[9px] font-semibold uppercase tracking-[.14em] text-[#f1b27c]">06 &bull; Initiate Dialogue</p>
+    <h2 class="mt-4 font-poppins text-[clamp(28px,8vw,40px)] font-bold uppercase leading-none tracking-[-0.03em] text-ink md:text-[clamp(34px,3.06vw,44px)]">
+      Let's build something great.
+    </h2>
+    <p class="mt-2.5 max-w-[560px] text-[13.5px] leading-[22px] text-[#5b6270] xl:text-[14px]">
+      Share your vision with us. Let's create a space that inspires generations.
+    </p>
+
+    <!-- two columns -->
+    <div class="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.811fr_1fr] lg:gap-11 xl:mt-[74px] xl:max-w-[1283px]">
+
+      <!-- LEFT -->
+      <div class="flex flex-col gap-6">
+
+        <!-- contact card -->
+        <div class="rounded-[22px] border-[1.5px] border-[#efc297] bg-white px-6 pb-8 pt-[30px] sm:px-8">
+          <p class="font-poppins text-[8.5px] font-semibold uppercase leading-[11px] tracking-[.1em] text-[#f1b27c]">Headquarters &amp; Trading Division</p>
+
+          <!-- office -->
+          <div class="mt-7 flex gap-[13px]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <h3 class="font-poppins text-[14px] font-bold leading-[21px] text-ink">Coimbatore Central Office</h3>
+              <p class="mt-1 text-[11px] leading-5 text-[#6b7280]">K Builders &amp; Contractors &amp; Traders<br>Trichy Road, Near Sungam Junction &amp; Avinashi Road Corridor,<br>Coimbatore, Tamil Nadu 641018</p>
+            </div>
+          </div>
+
+          <!-- phone -->
+          <div class="mt-6 flex gap-[13px] border-t border-[#eceef1] pt-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            <div>
+              <h3 class="font-poppins text-[14px] font-bold leading-[21px] text-ink">Phone Inquiries</h3>
+              <p class="mt-1 text-[11px] leading-5 text-[#6b7280]">+91 98765 43210 &bull; +91 99887 65432</p>
+            </div>
+          </div>
+
+          <!-- mail -->
+          <div class="mt-6 flex gap-[13px] border-t border-[#eceef1] pt-4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f1a468" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <div>
+              <h3 class="font-poppins text-[14px] font-bold leading-[21px] text-ink">Electronic Mail</h3>
+              <p class="mt-1 break-words text-[11px] leading-5 text-[#6b7280]">info@kbuilders.co.in &bull; studio@kbuilders.co.in</p>
+            </div>
+          </div>
+
+          <!-- whatsapp -->
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="mt-8 flex h-[38px] items-center justify-center gap-2 rounded-full bg-[#25d366] px-4 font-poppins text-[9px] font-semibold uppercase tracking-[.08em] text-white transition hover:bg-[#1fb957]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+            Open studio WhatsApp chat
+          </a>
+        </div>
+
+        <!-- map card -->
+        <div class="relative h-[207px] overflow-hidden rounded-[22px] border-[1.5px] border-[#efc297] bg-[#e9ecef]">
+          <iframe title="K Builders site studio map" class="absolute inset-0 h-full w-full border-0"
+                  src="https://www.google.com/maps?q=Sungam+Junction,+Coimbatore&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="pointer-events-none absolute left-1/2 top-1/2 w-[min(267px,calc(100%-32px))] -translate-x-1/2 -translate-y-1/2 rounded-[10px] bg-white px-4 py-3 text-center shadow-[0_6px_24px_rgba(0,0,0,.14)]">
+            <p class="font-poppins text-[8px] font-medium uppercase tracking-[.1em] text-[#6b7280]">K Builders &bull; Site Studio</p>
+            <p class="mt-1.5 font-poppins text-[11px] font-semibold leading-tight text-ink">Trichy Rd / Sungam Junction, Coimbatore</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: form -->
+      <form id="specForm" class="rounded-[28px] border border-[#eceef2] bg-white px-5 pb-8 pt-8 shadow-[0_1px_3px_rgba(16,24,40,.04)] sm:px-10 sm:pt-11 lg:pb-[72px]" novalidate>
+        <div class="flex items-center justify-between gap-4 border-b border-[#eceef1] pb-5">
+          <h3 class="font-poppins text-[16px] font-bold uppercase leading-5 tracking-[-0.01em] text-ink">Project Specification</h3>
+          <span class="text-[8.5px] font-semibold uppercase tracking-[.1em] text-[#f1b27c]">Confidential</span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-x-6 gap-y-[26px] sm:grid-cols-2">
+          <div>
+            <label for="name" class="mb-2.5 block text-[9px] font-medium uppercase leading-[11px] tracking-[.06em] text-[#6b7280]">Full Name *</label>
+            <input id="name" name="name" type="text" required placeholder="e.g. Anandha Krishnan"
+                   class="h-[49px] w-full rounded-[14px] border border-[#e3e6ec] bg-white px-[18px] text-[12px] text-ink outline-none transition placeholder:text-[#9aa0ab] focus:border-[#efc297] focus:ring-2 focus:ring-[#efc297]/30">
+          </div>
+          <div>
+            <label for="phone" class="mb-2.5 block text-[9px] font-medium uppercase leading-[11px] tracking-[.06em] text-[#6b7280]">Phone Number *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+91 90000 00000"
+                   class="h-[49px] w-full rounded-[14px] border border-[#e3e6ec] bg-white px-[18px] text-[12px] text-ink outline-none transition placeholder:text-[#9aa0ab] focus:border-[#efc297] focus:ring-2 focus:ring-[#efc297]/30">
+          </div>
+          <div>
+            <label for="email" class="mb-2.5 block text-[9px] font-medium uppercase leading-[11px] tracking-[.06em] text-[#6b7280]">Email Address *</label>
+            <input id="email" name="email" type="email" required placeholder="name@domain.com"
+                   class="h-[49px] w-full rounded-[14px] border border-[#e3e6ec] bg-white px-[18px] text-[12px] text-ink outline-none transition placeholder:text-[#9aa0ab] focus:border-[#efc297] focus:ring-2 focus:ring-[#efc297]/30">
+          </div>
+          <div>
+            <label for="area" class="mb-2.5 block text-[9px] font-medium uppercase leading-[11px] tracking-[.06em] text-[#6b7280]">Estimated Area (Sq. Ft.)</label>
+            <input id="area" name="area" type="text" inputmode="numeric" placeholder="e.g. 3500"
+                   class="h-[49px] w-full rounded-[14px] border border-[#e3e6ec] bg-white px-[18px] text-[12px] text-ink outline-none transition placeholder:text-[#9aa0ab] focus:border-[#efc297] focus:ring-2 focus:ring-[#efc297]/30">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="type" class="mb-2.5 block text-[9px] font-medium uppercase leading-[11px] tracking-[.06em] text-[#6b7280]">Project Classification *</label>
+            <div class="relative">
+              <select id="type" name="type" required
+                      class="h-[49px] w-full appearance-none rounded-[14px] border border-[#e3e6ec] bg-white px-[18px] pr-10 text-[12px] text-ink outline-none transition focus:border-[#efc297] focus:ring-2 focus:ring-[#efc297]/30">
+                <option>New Residential Villa Construction</option>
+                <option>Residential Enclave / Duplex</option>
+                <option>Commercial Construction</option>
+                <option>Renovation &amp; Retrofitting</option>
+                <option>Interior Works &amp; Finish</option>
+                <option>Building Consultation</option>
+              </select>
+              <svg class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="notes" class="mb-2.5 block text-[9px] font-medium uppercase leading-[11px] tracking-[.06em] text-[#6b7280]">Project Scope &amp; Location Notes</label>
+            <textarea id="notes" name="notes" placeholder="Mention site location, soil conditions (if known), preferred walling materials, or timeline expectations..."
+                      class="h-[113px] w-full resize-none rounded-[14px] border border-[#e3e6ec] bg-white px-[18px] py-3.5 text-[12px] leading-[19px] text-ink outline-none transition placeholder:text-[#9aa0ab] focus:border-[#efc297] focus:ring-2 focus:ring-[#efc297]/30"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="mt-8 flex h-[47px] w-full items-center justify-center gap-1.5 rounded-full bg-[#e8b98a] font-poppins text-[9px] font-semibold uppercase tracking-[.08em] text-white transition hover:bg-[#dfa86f]">
+          <span id="btnText">Request a consultation</span> <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="footer" class="bg-[#0f1116] text-white">
+  <div class="mx-auto max-w-[1440px] px-4 pb-8 pt-10 sm:px-6 xl:px-10 xl:pt-[52px]">
+
+    <!-- top row: logo + CTA -->
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+
+        <a href="#" class="flex items-center gap-3" aria-label="K Builders & Contractors">
+        <img src="assets/K Builders Premium Construction Logo.png"
+            alt="K Builders Logo"
+            class="h-[52px] w-auto shrink-0 object-contain">
+    </a>
+        <p class="mt-4 max-w-[400px] text-[12.5px] leading-6 text-[#9ca1ac]">
+          Chartered structural craftsmanship and turnkey architectural execution across South India since 2014.
+        </p>
+      </div>
+
+      <a href="#contact" class="inline-flex h-[47px] w-full items-center justify-center gap-1.5 rounded-full bg-[#e8b98a] font-poppins text-[9.5px] font-semibold uppercase tracking-[.08em] text-white transition hover:bg-[#dfa86f] sm:w-[250px]">
+        Book a consultation <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- newsletter card -->
+    <div class="mt-10 flex flex-col gap-8 rounded-[22px] border border-[#222839] bg-gradient-to-r from-[#10172a] to-black px-6 py-8 sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:pr-11">
+      <div class="lg:max-w-[580px]">
+        <p class="flex items-center gap-2 font-poppins text-[9px] font-semibold uppercase leading-[11px] tracking-[.08em] text-[#e8b98a]">
+          <i class="h-[5px] w-[5px] shrink-0 rounded-full bg-[#e8b98a]"></i>Architectural Dispatch &amp; Market Intel
+        </p>
+        <h2 class="mt-3 font-poppins text-[clamp(24px,6.6vw,28px)] font-bold uppercase leading-[1.25] tracking-[-0.02em] text-white sm:text-[28px]">
+          Stay informed on urban<br class="hidden sm:block"> architecture.
+        </h2>
+        <p class="mt-2 max-w-[570px] text-[12.5px] leading-5 text-[#9ca1ac] sm:text-[13px]">
+          Curated monographs, construction cost indices, and quarterly real estate benchmarks across Tamil Nadu.
+        </p>
+      </div>
+
+      <div class="w-full lg:w-[450px] lg:shrink-0">
+        <form class="flex flex-col gap-[9px] sm:flex-row" onsubmit="event.preventDefault();this.querySelector('button span').textContent='Subscribed';this.reset();">
+          <input type="email" required placeholder="Enter corporate or personal email..." aria-label="Email address"
+                 class="h-[49px] min-h-[49px] min-w-0 flex-1 rounded-xl border border-[#262b38] bg-[#0b0d13] px-[18px] text-[11px] text-white outline-none transition placeholder:text-[#6b7280] focus:border-[#e8b98a] sm:w-[270px] sm:flex-none">
+          <button type="submit" class="flex h-[49px] items-center justify-center gap-1.5 rounded-xl bg-[#e8b98a] px-6 font-poppins text-[9.5px] font-semibold uppercase tracking-[.08em] text-white transition hover:bg-[#dfa86f] sm:flex-1">
+            <span>Join Dispatch</span><b aria-hidden="true" class="font-semibold">→</b>
+          </button>
+        </form>
+        <p class="mt-2.5 text-[9.5px] leading-[14px] text-[#6b7280]">Zero spam. Unsubscribe at any time. Sent bimonthly.</p>
+      </div>
+    </div>
+
+    <!-- link columns -->
+    <div class="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:mt-[150px]">
+
+      <div>
+        <h4 class="font-poppins text-[9px] font-semibold uppercase leading-[11px] tracking-[.12em] text-[#e8b98a]">Studio &amp; Operations</h4>
+        <p class="mt-3 font-poppins text-[11px] font-semibold leading-[21px] text-white">Coimbatore Central Office</p>
+        <p class="mt-1.5 text-[11px] leading-[25px] text-[#9ca1ac]">#14, Mahalakshmi Nagar, Kuniyamuthur,<br>Coimbatore, Tamil Nadu 641008</p>
+        <p class="mt-3.5 text-[11px] leading-4 text-[#7a808c]">Mon – Sat: 9:00 AM – 6:30 PM</p>
+      </div>
+
+      <div>
+        <h4 class="font-poppins text-[9px] font-semibold uppercase leading-[11px] tracking-[.12em] text-[#e8b98a]">Capabilities</h4>
+        <ul class="mt-3 text-[11px] leading-6 text-[#c9ccd3]">
+          <li><a href="#services" class="transition hover:text-[#e8b98a]">Turnkey Homes</a></li>
+          <li><a href="#services" class="transition hover:text-[#e8b98a]">Commercial Enclaves</a></li>
+          <li><a href="#services" class="transition hover:text-[#e8b98a]">Structural Retrofit</a></li>
+          <li><a href="#services" class="transition hover:text-[#e8b98a]">Interior Works</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-poppins text-[9px] font-semibold uppercase leading-[11px] tracking-[.12em] text-[#e8b98a]">Engineering Standards</h4>
+        <ul class="mt-3 text-[11px] leading-6 text-[#c9ccd3]">
+          <li>₹2,300/sq.ft Benchmark</li>
+          <li><a href="#materials" class="transition hover:text-[#e8b98a]">Material Provenance</a></li>
+          <li><a href="#standards" class="transition hover:text-[#e8b98a]">Quality Assurance</a></li>
+          <li>BOQ Transparency</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-poppins text-[9px] font-semibold uppercase leading-[11px] tracking-[.12em] text-[#e8b98a]">Direct Contact</h4>
+        <ul class="mt-3 text-[11px] leading-6 text-[#c9ccd3]">
+          <li><a href="tel:+919597192958" class="font-semibold text-white">+91 95971 92958</a></li>
+          <li><a href="tel:+919597192958" class="font-semibold text-white">+91 95971 92958</a></li>
+          <li><a href="mailto:kbuilders.cbe@gmail.com" class="break-all transition hover:text-[#e8b98a]">kbuilders.cbe@gmail.com</a></li>
+          <li class="mt-1">
+            <a href="https://wa.me/919597192958" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-poppins text-[9px] font-semibold uppercase tracking-[.08em] text-[#e8b98a]">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#e8b98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+              WhatsApp Studio Line
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- bottom bar -->
+    <div class="mt-12 flex flex-col gap-5 border-t border-[#232733] pt-7 lg:flex-row lg:items-center lg:justify-between xl:mt-[54px]">
+      <p class="text-[9px] font-medium uppercase leading-[14px] tracking-[.06em] text-[#8b909c] sm:text-[9.5px]">© 2025 K Builders Contractors &amp; Traders. All rights reserved.</p>
+
+      <div class="flex flex-wrap items-center gap-[9px]">
+        <span class="inline-flex h-[29px] items-center rounded-[5px] border border-[#1f2a44] bg-[#141c30] px-3.5 font-poppins text-[8.5px] font-semibold uppercase tracking-[.1em] text-[#b8c0d4]">ISO 9001:2015</span>
+        <span class="inline-flex h-[29px] items-center rounded-[5px] border border-[#1f2a44] bg-[#141c30] px-3.5 font-poppins text-[8.5px] font-semibold uppercase tracking-[.1em] text-[#b8c0d4]">Class-I PWD</span>
+      </div>
+
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-poppins text-[8.5px] font-semibold uppercase tracking-[.08em] text-[#c9ccd3] sm:text-[9px]">
+        <span>Coimbatore</span><i class="h-[3px] w-[3px] rounded-full bg-[#e8b98a]"></i><span>Chennai</span><i class="h-[3px] w-[3px] rounded-full bg-[#e8b98a]"></i><span>Bengaluru</span>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+</body>
+</html>
