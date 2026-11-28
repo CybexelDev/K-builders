@@ -112,7 +112,7 @@ function showToast(title, message, type) {
 onReady(function () {
 
   if (window.emailjs) {
-    emailjs.init({ publicKey: "OeyatMOFypuLH8kgk" });
+    emailjs.init({ publicKey: "pbuiyriK8SuoQqIcG" });
   }
 
   const form = document.getElementById("specForm");
@@ -143,7 +143,7 @@ onReady(function () {
     };
 
     try {
-      const response = await emailjs.send("service_a9g9hvr", "template_rl9nnlg", templateParams);
+      const response = await emailjs.send("service_43q1mjf", "template_v1yxw1y", templateParams);
 
       if (response.status === 200) {
         btnText.textContent = "Request sent — we will call you shortly";
